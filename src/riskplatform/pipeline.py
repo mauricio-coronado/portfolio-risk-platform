@@ -80,7 +80,7 @@ def main():
         },
         index=["Net", "Gross", "Short"],
     )
-    print("Exposure reconciliation vs. embedded answer key:")
+    print("Exposure reconciliation vs. stated totals in the workbook:")
     print(reconciliation.to_string(float_format=lambda x: f"{x:.4f}"))
     print()
 

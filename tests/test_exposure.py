@@ -5,9 +5,9 @@ from riskplatform.exposure import breakdown_exposure, reconcile_exposure
 
 
 def test_reconcile_exposure_matches_stated_values():
-    """A small synthetic example with an embedded answer key,
-    matching the real PortfolioWeights sheet's convention, should
-    pass without raising."""
+    """A small synthetic example whose stated totals 
+    match the computed ones, using the PortfolioWeights 
+    sheet's convention, should pass without raising."""
     weights = pd.DataFrame(
         {
             "Ticker": ["A", "B", "C"],
@@ -26,8 +26,8 @@ def test_reconcile_exposure_matches_stated_values():
 
 
 def test_reconcile_exposure_raises_on_mismatch():
-    """If the stated answer key disagrees with the computed value
-    beyond tolerance, this should fail loudly."""
+    """If the stated total disagrees disagrees with the computed 
+    value beyond tolerance, this should fail loudly."""
     weights = pd.DataFrame(
         {
             "Ticker": ["A", "B", "C"],
