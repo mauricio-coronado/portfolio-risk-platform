@@ -5,8 +5,8 @@ from riskplatform.exposure import breakdown_exposure, reconcile_exposure
 
 
 def test_reconcile_exposure_matches_stated_values():
-    """A small synthetic example whose stated totals 
-    match the computed ones, using the PortfolioWeights 
+    """A small synthetic example whose stated totals
+    match the computed ones, using the PortfolioWeights
     sheet's convention, should pass without raising."""
     weights = pd.DataFrame(
         {
@@ -26,7 +26,7 @@ def test_reconcile_exposure_matches_stated_values():
 
 
 def test_reconcile_exposure_raises_on_mismatch():
-    """If the stated total disagrees disagrees with the computed 
+    """If the stated total disagrees with the computed
     value beyond tolerance, this should fail loudly."""
     weights = pd.DataFrame(
         {
