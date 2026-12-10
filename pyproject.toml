@@ -29,6 +29,10 @@ dev = [
   "mypy>=1.11",
   "pandas-stubs",
 ]
+app = [
+  "streamlit>=1.40,<2",
+  "matplotlib>=3.8,<4",
+]
 
 [project.scripts]
 riskplatform = "riskplatform.pipeline:main"
