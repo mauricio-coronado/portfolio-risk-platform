@@ -4,6 +4,8 @@ A compact portfolio risk product turning raw portfolio and market data into perf
 
 See [`docs/methodology.md`](./docs/methodology.md) for full assumptions, limitations, testing summary, and a required-conventions-to-code mapping.
 
+**Live demo:** https://portfolio-risk-platform.streamlit.app (synthetic data)
+
 ## Data
 
 `data/portfolio.xlsx` is synthetic: 300 securities (120 equities, 120 bonds, 60 loans), six currencies with USD as the base, daily data from 2024-01-02 to 2025-12-31.
@@ -37,6 +39,8 @@ It reproduces on purpose the conditions the validation layer catches:
 │   └── pipeline.py         # Runs the full pipeline end to end, prints results
 ├── tests/                  # pytest suite, 22 tests
 ├── dashboard.ipynb         # Interactive dashboard (date range, exposure dimension)
+├── app.py                  # Streamlit dashboard (date range, exposure dimension)
+├── requirements.txt        # Deployment entry point, installs the package with the app extra
 ├── pyproject.toml          # Package metadata, dependencies, tool configuration
 └── README.md               # This file
 ```
@@ -58,11 +62,27 @@ riskplatform
 
 ## Running the dashboard
 
+Two ways to explore the same results. Both read `data/portfolio.xlsx` and show the same figures.
+
+**Web app.** This is the version deployed at the live demo link above.
+
 ```bash
+pip install -e ".[app]"
+streamlit run app.py
+```
+
+It opens at `http://localhost:8501`. Pick a date range and an exposure dimension (Asset Type, Sector, Country, Rating or Currency) and the dashboard redraws. The pipeline's data validation output is in the expander at the bottom of the page.
+
+**Notebook.**
+
+```bash
+pip install -e ".[viz]"
 jupyter notebook dashboard.ipynb
 ```
 
-Run both cells. The dashboard renders with a start/end date picker and an exposure-dimension dropdown (Asset Type, Sector, Country, Rating); both update the chart immediately. Stress results are point-in-time (based on current security data) and don't change with either control.
+Run both cells. The dashboard renders with a start and end date picker and an exposure-dimension dropdown, and both update the chart immediately.
+
+In both versions, the stress results are point-in-time (based on current security data) and don't change with the date range or the dimension.
 
 ## Running tests
 
@@ -86,7 +106,7 @@ Full reasoning and evidence for each of these lives in `docs/methodology.md`.
 Built one phase at a time, each ending in something runnable.
 
 - [x] **0. Repo foundation.** Installable package, ruff, mypy, synthetic dataset, licence
-- [ ] **1. Deployed dashboard.** Interactive panels, public URL
+- [x] **1. Deployed dashboard.** Interactive panels, public URL
 - [ ] **2. Results storage.** Run and result tables, idempotent writes, one current run per date
 - [ ] **3. Generated commentary.** Deterministic selection of what is worth reporting, model phrasing, and a verification harness that checks every number in the output against the computed value
 - [ ] **4. Headless and observable.** CLI, structured logging, run status recorded on success and failure
